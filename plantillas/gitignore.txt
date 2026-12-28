@@ -1,0 +1,22 @@
+# Guárdalo como .gitignore (o añádelo al tuyo)
+
+# Secretos y entornos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+credentials*.json
+service-account*.json
+
+# Copias y bases de datos locales
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+
+# Dependencias y registros
+node_modules/
+*.log

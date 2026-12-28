@@ -1,0 +1,260 @@
+{
+ "cuentas": [
+  {
+   "nombre": "INCIBE-CERT (@incibe_cert)",
+   "red": "X",
+   "url": "https://x.com/incibe_cert",
+   "idioma": "es",
+   "tema": "Avisos de vulnerabilidades y respuesta a incidentes en España"
+  },
+  {
+   "nombre": "PortSwigger Research (@PortSwiggerRes)",
+   "red": "X",
+   "url": "https://x.com/PortSwiggerRes",
+   "idioma": "en",
+   "tema": "Investigación sobre nuevas clases de fallos web"
+  },
+  {
+   "nombre": "Ciberagente (@ciberagente)",
+   "red": "TikTok",
+   "url": "https://www.tiktok.com/@ciberagente",
+   "idioma": "es",
+   "tema": "Cibercrimen y consejos para protegerse"
+  },
+  {
+   "nombre": "Cybersecurity Girl (@cybersecuritygirl)",
+   "red": "TikTok",
+   "url": "https://www.tiktok.com/@cybersecuritygirl",
+   "idioma": "en",
+   "tema": "Consejos sencillos de ciberseguridad y privacidad"
+  },
+  {
+   "nombre": "INCIBE (@incibe)",
+   "red": "Instagram",
+   "url": "https://www.instagram.com/incibe/",
+   "idioma": "es",
+   "tema": "Concienciación y alertas para ciudadanía y empresas"
+  },
+  {
+   "nombre": "ANCI Chile (@ancichile)",
+   "red": "Instagram",
+   "url": "https://www.instagram.com/ancichile/",
+   "idioma": "es",
+   "tema": "Alertas y recomendaciones de la agencia nacional chilena"
+  },
+  {
+   "nombre": "Oficina de Seguridad del Internauta",
+   "red": "Facebook",
+   "url": "https://www.facebook.com/osiseguridad/",
+   "idioma": "es",
+   "tema": "Doble factor, herramientas gratuitas y fraudes"
+  },
+  {
+   "nombre": "s4vitar",
+   "red": "YouTube",
+   "url": "https://www.youtube.com/@s4vitar",
+   "idioma": "es",
+   "tema": "Formación técnica en ciberseguridad y hacking ético"
+  }
+ ],
+ "senales": [
+  {
+   "id": "bases-de-datos-sin-rls",
+   "titulo": "Apps hechas con IA dejan la base de datos abierta",
+   "resumen": "Moltbook expuso claves de API y correos por una base Supabase accesible al público. Se repite: la clave pública del cliente solo es segura si las reglas por fila (RLS) están activas y bien escritas.",
+   "leccion": "Activa RLS en todas las tablas, define políticas por usuario, revisa vistas y funciones SECURITY DEFINER y prueba el acceso con la clave anónima.",
+   "fecha": "2026-01",
+   "fuentes": [
+    {
+     "titulo": "Wiz: base de datos expuesta de Moltbook",
+     "url": "https://wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+     "tipo": "investigacion"
+    },
+    {
+     "titulo": "The Register: fallos básicos en una app alojada en Lovable",
+     "url": "https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities",
+     "tipo": "prensa"
+    },
+    {
+     "titulo": "UpGuard: exposición de datos en apps Supabase",
+     "url": "https://www.upguard.com/blog/everything-everywhere-systemic-data-exposure-in-supabase-apps",
+     "tipo": "investigacion"
+    }
+   ]
+  },
+  {
+   "id": "secretos-en-el-codigo",
+   "titulo": "Las claves siguen acabando en el repositorio",
+   "resumen": "GitGuardian contó unos 29 millones de secretos nuevos en GitHub público durante 2025, con fuerte subida de los de servicios de IA. Muchos siguen válidos años después porque nadie los rota.",
+   "leccion": "Activa escaneo de secretos antes de cada commit y en CI. Si una clave se filtró, rótala; borrar el commit no basta.",
+   "fecha": "2026-03",
+   "fuentes": [
+    {
+     "titulo": "GitGuardian: State of Secrets Sprawl 2026",
+     "url": "https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/",
+     "tipo": "investigacion"
+    }
+   ]
+  },
+  {
+   "id": "gusanos-en-npm",
+   "titulo": "Gusanos en npm roban tokens y se propagan solos",
+   "resumen": "Oleadas tipo Shai-Hulud publicaron versiones maliciosas de paquetes populares durante 2025 y 2026, con credenciales robadas o automatizaciones mal configuradas, y recolectaron claves de equipos y CI.",
+   "leccion": "Fija versiones con lockfile, desactiva scripts de instalación si puedes, retrasa adoptar versiones recién publicadas y, si instalaste algo afectado, aísla ese equipo primero y cambia los tokens desde otro.",
+   "fecha": "2026",
+   "fuentes": [
+    {
+     "titulo": "Unit 42: seguimiento de ataques a la cadena npm",
+     "url": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
+     "tipo": "investigacion"
+    },
+    {
+     "titulo": "Akamai: regresa el gusano Mini Shai-Hulud",
+     "url": "https://www.akamai.com/blog/security-research/2026/may/mini-shai-hulud-worm-returns-goes-public",
+     "tipo": "investigacion"
+    }
+   ]
+  },
+  {
+   "id": "react2shell",
+   "titulo": "React2Shell: ejecución remota en el servidor",
+   "resumen": "Un fallo crítico (CVE-2025-55182) en React Server Components permitía ejecutar código sin autenticarse y se explotó en pocos días. El parche original lo corrige; después llegaron otros por fallos distintos que se encontraron al revisarlo.",
+   "leccion": "Actualiza React y Next.js a la última versión corregida, no confíes solo en el WAF y revisa señales de intrusión si estuviste expuesto.",
+   "fecha": "2025-12",
+   "fuentes": [
+    {
+     "titulo": "React: vulnerabilidad crítica en Server Components",
+     "url": "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components",
+     "tipo": "oficial"
+    },
+    {
+     "titulo": "CISA: añadida al catálogo de fallos explotados",
+     "url": "https://www.cisa.gov/news-events/alerts/2025/12/05/cisa-adds-one-known-exploited-vulnerability-catalog",
+     "tipo": "oficial"
+    }
+   ]
+  },
+  {
+   "id": "archivos-env-publicos",
+   "titulo": "Archivos .env accesibles desde la web",
+   "resumen": "Una campaña de extorsión rastreó archivos .env publicados en servidores web, sacó claves de la nube y de otros servicios y pidió rescate por los datos. El error era de configuración, no de la nube.",
+   "leccion": "Deja .env fuera de la carpeta pública y del repositorio, bloquea archivos ocultos en el servidor y usa credenciales temporales con permisos mínimos.",
+   "fecha": "2024-08",
+   "fuentes": [
+    {
+     "titulo": "Unit 42: extorsión a gran escala en la nube",
+     "url": "https://unit42.paloaltonetworks.com/large-scale-cloud-extortion-operation/",
+     "tipo": "investigacion"
+    }
+   ]
+  },
+  {
+   "id": "tokens-oauth-de-integraciones",
+   "titulo": "Tokens de integraciones robados abren tu CRM",
+   "resumen": "En el caso Salesloft Drift, atacantes usaron tokens OAuth robados de una integración para extraer datos de Salesforce de muchas empresas, y buscaron dentro más claves y contraseñas.",
+   "leccion": "Inventaria apps conectadas, limita sus permisos, revoca las que no uses, vigila descargas masivas y no guardes secretos en tickets ni fichas de clientes.",
+   "fecha": "2025-08",
+   "fuentes": [
+    {
+     "titulo": "Google Threat Intelligence: robo de datos vía Drift",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+     "tipo": "investigacion"
+    }
+   ]
+  },
+  {
+   "id": "robo-de-cookies-de-sesion",
+   "titulo": "Robar la cookie de sesión salta el segundo factor",
+   "resumen": "El malware ladrón de información copia cookies del navegador y reutiliza sesiones ya iniciadas sin contraseña ni código. Google impulsa sesiones ligadas al dispositivo para frenarlo.",
+   "leccion": "Usa cookies HttpOnly, Secure y SameSite, sesiones cortas, cierre remoto y reautenticación en acciones sensibles. Evalúa DBSC.",
+   "fecha": "2026-04",
+   "fuentes": [
+    {
+     "titulo": "Google: Device Bound Session Credentials",
+     "url": "https://blog.google/security/protecting-cookies-with-device-bound-session-credentials/",
+     "tipo": "oficial"
+    }
+   ]
+  },
+  {
+   "id": "inyeccion-de-prompts",
+   "titulo": "Un correo puede dar órdenes a tu asistente de IA",
+   "resumen": "EchoLeak (CVE-2025-32711) mostró que un correo con instrucciones ocultas podía hacer que Microsoft 365 Copilot filtrara datos internos sin clics. Se corrigió y no se conoció explotación real.",
+   "leccion": "Trata todo texto externo como no confiable, da al modelo los mínimos datos y herramientas, filtra URLs de salida y pide confirmación humana.",
+   "fecha": "2025-06",
+   "fuentes": [
+    {
+     "titulo": "Estudio de caso de EchoLeak (arXiv)",
+     "url": "https://arxiv.org/html/2509.10540v1",
+     "tipo": "investigacion"
+    },
+    {
+     "titulo": "SecurityWeek: EchoLeak en Microsoft 365 Copilot",
+     "url": "https://www.securityweek.com/echoleak-ai-attack-enabled-theft-of-sensitive-data-via-microsoft-365-copilot/",
+     "tipo": "prensa"
+    }
+   ]
+  },
+  {
+   "id": "sin-limite-de-peticiones",
+   "titulo": "Sin límite de peticiones, se enumera todo",
+   "resumen": "Investigadores reunieron miles de millones de números de WhatsApp consultando en masa la función de búsqueda de contactos, que no frenaba el volumen. Meta añadió límites tras el aviso.",
+   "leccion": "Limita por usuario, IP y recurso en login, OTP, búsquedas y altas; añade bloqueo progresivo y alertas ante volúmenes anómalos.",
+   "fecha": "2025-11",
+   "fuentes": [
+    {
+     "titulo": "BleepingComputer: fallo en la API de WhatsApp",
+     "url": "https://www.bleepingcomputer.com/news/security/whatsapp-api-flaw-let-researchers-scrape-35-billion-accounts/",
+     "tipo": "prensa"
+    }
+   ]
+  },
+  {
+   "id": "idor-y-claves-por-defecto",
+   "titulo": "Cambiar un número y ver datos ajenos",
+   "resumen": "En el chat de empleo de McDonald's (McHire), una cuenta de prueba con clave 123456 y una API que no comprobaba el dueño del registro daban acceso a solicitudes de otras personas.",
+   "leccion": "Comprueba en el servidor la propiedad de cada objeto, elimina cuentas de prueba y claves por defecto y exige MFA en paneles de administración.",
+   "fecha": "2025-07",
+   "fuentes": [
+    {
+     "titulo": "Ian Carroll: IDOR en McHire",
+     "url": "https://ian.sh/mcdonalds",
+     "tipo": "investigacion"
+    },
+    {
+     "titulo": "INCIBE-CERT: fallo en el sistema de selección de McDonald's",
+     "url": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/security-flaw-mcdonalds-ai-recruitment-system-exposes-data-millions",
+     "tipo": "oficial"
+    }
+   ]
+  },
+  {
+   "id": "almacenamiento-abierto",
+   "titulo": "Fotos y documentos en almacenamiento abierto",
+   "resumen": "La app Tea expuso selfis y documentos de identidad guardados en un almacenamiento de Firebase sin protección; después se conoció además una filtración de mensajes privados.",
+   "leccion": "Cierra los buckets por defecto, escribe reglas de acceso por usuario, usa enlaces firmados de corta duración y borra lo que ya no necesites.",
+   "fecha": "2025-07",
+   "fuentes": [
+    {
+     "titulo": "Security Affairs: filtración en la app Tea",
+     "url": "https://securityaffairs.com/180539/data-breach/hackers-leak-images-and-comments-from-women-dating-safety-app-tea.html",
+     "tipo": "prensa"
+    }
+   ]
+  },
+  {
+   "id": "owasp-top-10-2025",
+   "titulo": "OWASP 2025: acceso, configuración y suministro",
+   "resumen": "El Top 10:2025 mantiene el control de acceso roto en primer lugar, sube la mala configuración al segundo y estrena en el tercero los fallos de la cadena de suministro de software.",
+   "leccion": "Empieza por ahí: deniega por defecto, revisa la configuración de framework y nube, e inventaria y vigila dependencias y pipeline.",
+   "fecha": "2025",
+   "fuentes": [
+    {
+     "titulo": "OWASP Top 10:2025",
+     "url": "https://owasp.org/Top10/2025/",
+     "tipo": "oficial"
+    }
+   ]
+  }
+ ]
+}

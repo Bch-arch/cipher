@@ -1,0 +1,43 @@
+{
+ "nombre": "CIPHER",
+ "lema": "Crea con IA. Publica sin miedo.",
+ "descripcion": "Los fallos de seguridad que deja la IA en tu app, cómo comprobarlos y qué pedirle para arreglarlos. Gratis y en español.",
+ "repositorio": "https://github.com/Bch-arch/cipher",
+ "version": "2.0.0",
+ "menu": [
+  [
+   "vibecoders",
+   "Vibecoders"
+  ],
+  [
+   "avanzados",
+   "Avanzados"
+  ],
+  [
+   "agentes",
+   "Agentes"
+  ],
+  [
+   "repos",
+   "Repos"
+  ]
+ ],
+ "submenu": [
+  [
+   "avanzados",
+   "Controles"
+  ],
+  [
+   "avanzados/plantillas",
+   "Plantillas"
+  ],
+  [
+   "avanzados/cabeceras",
+   "Cabeceras"
+  ],
+  [
+   "avanzados/owasp",
+   "OWASP 2025"
+  ]
+ ]
+}

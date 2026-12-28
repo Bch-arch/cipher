@@ -1,0 +1,17 @@
+{
+  "name": "cipher",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Base de seguridad abierta para apps y webs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node construir.mjs",
+    "dev": "node construir.mjs && node servir.mjs",
+    "enlaces": "node herramientas-dev/enlaces.mjs",
+    "repos": "node herramientas-dev/repos.mjs",
+    "prueba": "node --test"
+  }
+}

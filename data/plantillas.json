@@ -1,0 +1,17 @@
+[
+{"id":"reglas-ia","archivo":"AGENTS.md","destino":"AGENTS.md o CLAUDE.md","titulo":"Reglas de seguridad para tu IA","para":"Tu asistente las lee en cada tarea y deja de repetir los fallos típicos.","cuando":["siempre"]},
+{"id":"ci-seguridad","archivo":"seguridad.yml","destino":".github/workflows/seguridad.yml","titulo":"Revisión automática en GitHub","para":"Analiza el código, busca claves y revisa dependencias en cada cambio.","cuando":["siempre"]},
+{"id":"dependabot","archivo":"dependabot.yml","destino":".github/dependabot.yml","titulo":"Actualizaciones con margen","para":"Propone versiones nuevas cada semana y espera siete días desde su publicación.","cuando":["siempre"]},
+{"id":"npmrc","archivo":"npmrc.txt","destino":".npmrc","titulo":"npm más desconfiado","para":"Bloquea scripts de instalación y paquetes recién publicados.","cuando":["siempre"]},
+{"id":"gitignore","archivo":"gitignore.txt","destino":".gitignore","titulo":"Que no se suba lo que no debe","para":"Deja fuera claves, copias y bases de datos locales.","cuando":["siempre"]},
+{"id":"pre-commit","archivo":"pre-commit-config.yaml","destino":".pre-commit-config.yaml","titulo":"Freno a las claves antes del commit","para":"Gitleaks revisa cada cambio en tu equipo, antes de que salga.","cuando":["siempre"]},
+{"id":"servidor-express","archivo":"servidor-express.mjs","destino":"servidor.mjs","titulo":"Servidor Express con lo básico puesto","para":"Cabeceras, límites, validación y errores discretos desde la primera línea.","cuando":["api","login"]},
+{"id":"contrasenas","archivo":"contrasenas.mjs","destino":"contrasenas.mjs","titulo":"Contraseñas con Argon2id","para":"Crear, verificar y renovar hashes sin revelar qué cuentas existen.","cuando":["login"]},
+{"id":"supabase-rls","archivo":"supabase-rls.sql","destino":"supabase/migrations/","titulo":"Seguridad por fila en Supabase","para":"Tabla de ejemplo con sus cuatro políticas y una consulta que delata tablas abiertas.","cuando":["db"]},
+{"id":"subida-archivos","archivo":"subida-archivos.mjs","destino":"subida-archivos.mjs","titulo":"Subida de imágenes","para":"Mira el contenido real, limita el tamaño y cambia el nombre.","cuando":["archivos"]},
+{"id":"webhook-stripe","archivo":"webhook-stripe.mjs","destino":"webhook-stripe.mjs","titulo":"Aviso de pago verificado","para":"Comprueba la firma de Stripe antes de entregar nada.","cuando":["pagos"]},
+{"id":"dockerfile","archivo":"Dockerfile","destino":"Dockerfile","titulo":"Contenedor sin privilegios","para":"Imagen pequeña, usuario normal y solo lo necesario dentro.","cuando":["api"]},
+{"id":"security-txt","archivo":"security.txt","destino":".well-known/security.txt","titulo":"Cómo avisarte de un fallo","para":"El sitio estándar donde un investigador busca tu contacto.","cuando":["siempre"]},
+{"id":"security-md","archivo":"SECURITY.md","destino":"SECURITY.md","titulo":"Política de seguridad","para":"Reglas claras para quien encuentre un fallo en tu proyecto.","cuando":["siempre"]},
+{"id":"plan-incidente","archivo":"plan-incidente.md","destino":"Fuera de tus sistemas","titulo":"Plan para el día malo","para":"Personas, accesos y pasos en una sola página.","cuando":["siempre"]}
+]

@@ -1,0 +1,4 @@
+{"caracteristicas":[
+{"id":"login","nombre":"Cuentas de usuario"},{"id":"db","nombre":"Base de datos"},{"id":"api","nombre":"API o backend propio"},{"id":"archivos","nombre":"Subida de archivos"},{"id":"pagos","nombre":"Pagos"},{"id":"ia","nombre":"Funciones con IA"},{"id":"movil","nombre":"App móvil"}],
+"niveles":[{"id":1,"nombre":"Esencial","ayuda":"Lo mínimo antes de publicar"},{"id":2,"nombre":"Recomendado","ayuda":"Para apps con usuarios reales"},{"id":3,"nombre":"Avanzado","ayuda":"Para datos sensibles o equipos"}],
+"areas":["Acceso","Datos","Entradas","Navegador","Secretos","Dependencias","Servidor","Vigilancia","IA","Móvil","Pagos"]}

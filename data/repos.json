@@ -1,0 +1,141 @@
+{
+ "categorias": [
+  "Aprende",
+  "Encuentra fallos",
+  "Construye seguro",
+  "Vigila en vivo",
+  "Ponla a prueba"
+ ],
+ "repos": [
+  {
+   "id": "OWASP/CheatSheetSeries",
+   "cat": "Aprende",
+   "para": "La respuesta corta a “¿cómo se hace bien?”, tema por tema"
+  },
+  {
+   "id": "goldbergyoni/nodebestpractices",
+   "cat": "Aprende",
+   "para": "Buenas prácticas de Node.js, con un capítulo largo de seguridad"
+  },
+  {
+   "id": "imthenachoman/How-To-Secure-A-Linux-Server",
+   "cat": "Aprende",
+   "para": "Cerrar un servidor Linux desde cero, paso a paso"
+  },
+  {
+   "id": "lissy93/personal-security-checklist",
+   "cat": "Aprende",
+   "para": "Protege tus cuentas y equipos: también son la puerta a tu app"
+  },
+  {
+   "id": "OWASP/ASVS",
+   "cat": "Aprende",
+   "para": "La lista que usan los auditores para medir una app"
+  },
+  {
+   "id": "betterleaks/betterleaks",
+   "cat": "Encuentra fallos",
+   "para": "Claves olvidadas en tu código y en todo el historial, del autor de gitleaks"
+  },
+  {
+   "id": "semgrep/semgrep",
+   "cat": "Encuentra fallos",
+   "para": "Patrones inseguros en más de 30 lenguajes"
+  },
+  {
+   "id": "aquasecurity/trivy",
+   "cat": "Encuentra fallos",
+   "para": "Dependencias, contenedores y configuración con un solo comando"
+  },
+  {
+   "id": "zizmorcore/zizmor",
+   "cat": "Encuentra fallos",
+   "para": "Fallos en tus flujos de GitHub Actions"
+  },
+  {
+   "id": "prowler-cloud/prowler",
+   "cat": "Encuentra fallos",
+   "para": "Errores en tus cuentas de AWS, Azure o Google Cloud"
+  },
+  {
+   "id": "CISOfy/lynis",
+   "cat": "Encuentra fallos",
+   "para": "Puntos débiles de un servidor Linux"
+  },
+  {
+   "id": "better-auth/better-auth",
+   "cat": "Construye seguro",
+   "para": "Cuentas, sesiones, passkeys y segundo factor en TypeScript"
+  },
+  {
+   "id": "supabase/agent-skills",
+   "cat": "Construye seguro",
+   "para": "Enseña a tu asistente a usar bien Supabase"
+  },
+  {
+   "id": "colinhacks/zod",
+   "cat": "Construye seguro",
+   "para": "Valida todo lo que entra en tu app"
+  },
+  {
+   "id": "cure53/DOMPurify",
+   "cat": "Construye seguro",
+   "para": "Limpia el HTML ajeno antes de mostrarlo"
+  },
+  {
+   "id": "helmetjs/helmet",
+   "cat": "Construye seguro",
+   "para": "Cabeceras de seguridad para Express en una línea"
+  },
+  {
+   "id": "altcha-org/altcha",
+   "cat": "Construye seguro",
+   "para": "Frena robots en tus formularios sin rastrear a nadie"
+  },
+  {
+   "id": "Infisical/infisical",
+   "cat": "Construye seguro",
+   "para": "Guarda las claves de tu equipo fuera del código"
+  },
+  {
+   "id": "renovatebot/renovate",
+   "cat": "Construye seguro",
+   "para": "Mantiene al día tus dependencias, con días de espera"
+  },
+  {
+   "id": "crowdsecurity/crowdsec",
+   "cat": "Vigila en vivo",
+   "para": "Detecta IP maliciosas con datos de la comunidad y las bloquea con un complemento"
+  },
+  {
+   "id": "TecharoHQ/anubis",
+   "cat": "Vigila en vivo",
+   "para": "Frena rastreadores que saturan tu web"
+  },
+  {
+   "id": "wazuh/wazuh",
+   "cat": "Vigila en vivo",
+   "para": "Vigilancia y alertas para servidores y equipos"
+  },
+  {
+   "id": "juice-shop/juice-shop",
+   "cat": "Ponla a prueba",
+   "para": "Una tienda insegura a propósito para practicar"
+  },
+  {
+   "id": "zaproxy/zaproxy",
+   "cat": "Ponla a prueba",
+   "para": "Escanea tu propia web en busca de fallos"
+  },
+  {
+   "id": "projectdiscovery/nuclei",
+   "cat": "Ponla a prueba",
+   "para": "Comprueba miles de fallos conocidos en tus sistemas"
+  },
+  {
+   "id": "MobSF/Mobile-Security-Framework-MobSF",
+   "cat": "Ponla a prueba",
+   "para": "Analiza tu app de Android o iOS antes de publicarla"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+[
+ {
+  "id": "observatory",
+  "nombre": "MDN HTTP Observatory",
+  "url": "https://developer.mozilla.org/en-US/observatory",
+  "para": "Puntúa las cabeceras de tu web y explica cada fallo"
+ },
+ {
+  "id": "ssllabs",
+  "nombre": "SSL Labs",
+  "url": "https://www.ssllabs.com/ssltest/",
+  "para": "Nota de tu certificado HTTPS",
+  "aviso": "Marca la opción de no publicar el resultado."
+ },
+ {
+  "id": "hibp",
+  "nombre": "Have I Been Pwned",
+  "url": "https://haveibeenpwned.com/",
+  "para": "Te avisa si tu correo aparece en una filtración"
+ },
+ {
+  "id": "osv",
+  "nombre": "OSV",
+  "url": "https://osv.dev/",
+  "para": "Fallos conocidos de un paquete, por nombre y versión"
+ },
+ {
+  "id": "kev",
+  "nombre": "Catálogo KEV de CISA",
+  "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+  "para": "Lo que se está explotando de verdad: parchea esto primero"
+ },
+ {
+  "id": "academy",
+  "nombre": "Web Security Academy",
+  "url": "https://portswigger.net/web-security",
+  "para": "Laboratorios gratis sobre cada tipo de fallo"
+ }
+]

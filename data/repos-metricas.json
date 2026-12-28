@@ -1,0 +1,180 @@
+{
+ "fecha": "2026-12-28",
+ "repos": {
+  "OWASP/CheatSheetSeries": {
+   "estrellas": 34669,
+   "licencia": "CC-BY-SA-4.0",
+   "actividad": "2026-12-27"
+  },
+  "goldbergyoni/nodebestpractices": {
+   "estrellas": 105814,
+   "licencia": "CC-BY-SA-4.0",
+   "actividad": "2026-06-15"
+  },
+  "imthenachoman/How-To-Secure-A-Linux-Server": {
+   "estrellas": 32169,
+   "licencia": "CC-BY-SA-4.0",
+   "actividad": "2026-09-07"
+  },
+  "lissy93/personal-security-checklist": {
+   "estrellas": 23139,
+   "licencia": "Otra",
+   "actividad": "2026-12-01"
+  },
+  "OWASP/ASVS": {
+   "estrellas": 3935,
+   "licencia": "CC-BY-SA-4.0",
+   "actividad": "2026-12-08"
+  },
+  "betterleaks/betterleaks": {
+   "estrellas": 3728,
+   "licencia": "MIT",
+   "actividad": "2026-12-24"
+  },
+  "semgrep/semgrep": {
+   "estrellas": 18557,
+   "licencia": "LGPL-2.1",
+   "actividad": "2026-12-28"
+  },
+  "aquasecurity/trivy": {
+   "estrellas": 41441,
+   "licencia": "Apache-2.0",
+   "actividad": "2026-12-25"
+  },
+  "zizmorcore/zizmor": {
+   "estrellas": 7396,
+   "licencia": "MIT",
+   "actividad": "2026-12-27"
+  },
+  "prowler-cloud/prowler": {
+   "estrellas": 15526,
+   "licencia": "Apache-2.0",
+   "actividad": "2026-12-27"
+  },
+  "CISOfy/lynis": {
+   "estrellas": 17054,
+   "licencia": "GPL-3.0",
+   "actividad": "2026-11-20"
+  },
+  "better-auth/better-auth": {
+   "estrellas": 31238,
+   "licencia": "MIT",
+   "actividad": "2026-12-27"
+  },
+  "supabase/agent-skills": {
+   "estrellas": 3303,
+   "licencia": "MIT",
+   "actividad": "2026-12-17"
+  },
+  "colinhacks/zod": {
+   "estrellas": 44730,
+   "licencia": "MIT",
+   "actividad": "2026-12-23"
+  },
+  "cure53/DOMPurify": {
+   "estrellas": 17616,
+   "licencia": "Apache-2.0",
+   "actividad": "2026-12-27"
+  },
+  "helmetjs/helmet": {
+   "estrellas": 10755,
+   "licencia": "MIT",
+   "actividad": "2026-12-14"
+  },
+  "altcha-org/altcha": {
+   "estrellas": 3001,
+   "licencia": "MIT",
+   "actividad": "2026-12-23"
+  },
+  "Infisical/infisical": {
+   "estrellas": 34533,
+   "licencia": "Otra",
+   "actividad": "2026-12-27"
+  },
+  "renovatebot/renovate": {
+   "estrellas": 23662,
+   "licencia": "AGPL-3.0",
+   "actividad": "2026-12-28"
+  },
+  "crowdsecurity/crowdsec": {
+   "estrellas": 16375,
+   "licencia": "MIT",
+   "actividad": "2026-12-27"
+  },
+  "TecharoHQ/anubis": {
+   "estrellas": 25192,
+   "licencia": "MIT",
+   "actividad": "2026-12-28"
+  },
+  "wazuh/wazuh": {
+   "estrellas": 18473,
+   "licencia": "Otra",
+   "actividad": "2026-12-27"
+  },
+  "juice-shop/juice-shop": {
+   "estrellas": 14898,
+   "licencia": "MIT",
+   "actividad": "2026-12-22"
+  },
+  "zaproxy/zaproxy": {
+   "estrellas": 16585,
+   "licencia": "Apache-2.0",
+   "actividad": "2026-12-23"
+  },
+  "projectdiscovery/nuclei": {
+   "estrellas": 34063,
+   "licencia": "MIT",
+   "actividad": "2026-12-27"
+  },
+  "MobSF/Mobile-Security-Framework-MobSF": {
+   "estrellas": 22618,
+   "licencia": "GPL-3.0",
+   "actividad": "2026-12-23"
+  },
+  "raroque/vibe-security-skill": {
+   "estrellas": 1326,
+   "licencia": "MIT",
+   "actividad": "2026-03-15"
+  },
+  "cloudflare/security-audit-skill": {
+   "estrellas": 90625,
+   "licencia": "MIT",
+   "actividad": "2026-12-17"
+  },
+  "usestrix/strix": {
+   "estrellas": 82771,
+   "licencia": "Apache-2.0",
+   "actividad": "2026-12-24"
+  },
+  "KeygraphHQ/shannon": {
+   "estrellas": 55339,
+   "licencia": "AGPL-3.0",
+   "actividad": "2026-12-21"
+  },
+  "vercel-labs/deepsec": {
+   "estrellas": 8780,
+   "licencia": "Apache-2.0",
+   "actividad": "2026-12-08"
+  },
+  "anthropics/claude-code-security-review": {
+   "estrellas": 7515,
+   "licencia": "MIT",
+   "actividad": "2026-12-22"
+  },
+  "vxcontrol/pentagi": {
+   "estrellas": 37050,
+   "licencia": "MIT",
+   "actividad": "2026-12-08"
+  },
+  "promptfoo/promptfoo": {
+   "estrellas": 28932,
+   "licencia": "MIT",
+   "actividad": "2026-12-27"
+  },
+  "snyk/agent-scan": {
+   "estrellas": 3402,
+   "licencia": "Apache-2.0",
+   "actividad": "2026-12-24"
+  }
+ }
+}

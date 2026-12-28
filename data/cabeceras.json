@@ -1,0 +1,16 @@
+{"cabeceras":[
+{"id":"hsts","nombre":"Strict-Transport-Security","protege":"Obliga al navegador a usar siempre HTTPS con tu dominio.","ojo":"Empieza con 5 minutos. Con un plazo largo, si tu HTTPS falla nadie podrá entrar."},
+{"id":"csp","nombre":"Content-Security-Policy","protege":"Decide qué scripts, estilos y marcos se pueden cargar. Es la mejor red de seguridad frente a XSS.","ojo":"Puede romper analítica, chats o pagos: pruébala antes en modo solo informe."},
+{"id":"nosniff","nombre":"X-Content-Type-Options","valor":"nosniff","protege":"Impide que el navegador trate un archivo como si fuera de otro tipo.","ojo":"Tus archivos deben enviarse con el tipo correcto."},
+{"id":"xfo","nombre":"X-Frame-Options","valor":"DENY","protege":"Evita que metan tu web en un marco para engañar con los clics.","ojo":"Usa SAMEORIGIN si tú mismo incrustas tus páginas."},
+{"id":"referrer","nombre":"Referrer-Policy","valor":"strict-origin-when-cross-origin","protege":"No filtra la dirección completa de tus páginas a otras webs.","ojo":"Aun así, no pongas datos personales en las URL."},
+{"id":"permissions","nombre":"Permissions-Policy","valor":"camera=(), microphone=(), geolocation=()","protege":"Apaga cámara, micrófono y ubicación, también para los scripts de terceros.","ojo":"Quita de la lista lo que tu app sí use."},
+{"id":"coop","nombre":"Cross-Origin-Opener-Policy","valor":"same-origin-allow-popups","protege":"Separa tu ventana de las páginas que la abren.","ojo":"Este valor respeta los inicios de sesión en ventana emergente."}],
+"evitar":[{"nombre":"X-XSS-Protection","motivo":"Está obsoleta y podía crear fallos nuevos. Quítala o ponla a 0."},{"nombre":"Public-Key-Pins","motivo":"Los navegadores la retiraron. Un error dejaba tu web inaccesible."},{"nombre":"Server y X-Powered-By","motivo":"Cuentan qué software usas sin aportar nada."}],
+"servicios":[
+{"id":"google-fonts","nombre":"Google Fonts","csp":{"style-src":["https://fonts.googleapis.com"],"font-src":["https://fonts.gstatic.com"]}},
+{"id":"ga4","nombre":"Google Analytics 4","csp":{"script-src":["https://*.googletagmanager.com"],"img-src":["https://*.google-analytics.com","https://*.googletagmanager.com"],"connect-src":["https://*.google-analytics.com","https://*.google.com","https://*.googletagmanager.com"]}},
+{"id":"stripe","nombre":"Stripe","csp":{"script-src":["https://js.stripe.com","https://*.js.stripe.com"],"frame-src":["https://js.stripe.com","https://*.js.stripe.com","https://hooks.stripe.com"],"connect-src":["https://api.stripe.com"],"form-action":["https://checkout.stripe.com"]}},
+{"id":"supabase","nombre":"Supabase","csp":{"connect-src":["https://TU-PROYECTO.supabase.co","wss://TU-PROYECTO.supabase.co"],"img-src":["https://TU-PROYECTO.supabase.co"]}},
+{"id":"turnstile","nombre":"Cloudflare Turnstile","csp":{"script-src":["https://challenges.cloudflare.com"],"frame-src":["https://challenges.cloudflare.com"]}},
+{"id":"youtube","nombre":"Vídeos de YouTube","csp":{"frame-src":["https://www.youtube-nocookie.com"]}}]}

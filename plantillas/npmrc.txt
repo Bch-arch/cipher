@@ -1,0 +1,12 @@
+# Guárdalo como .npmrc en la raíz del proyecto
+
+# No ejecutar scripts de los paquetes al instalar.
+# También desactiva tus propios prebuild y postbuild: llámalos a mano.
+# Si un paquete los necesita: npm rebuild nombre-del-paquete --ignore-scripts=false
+# En npm 12, apruébalo antes con: npm install-scripts approve
+ignore-scripts=true
+
+# No instalar versiones publicadas hace menos de 7 días (npm 11.10 o posterior).
+# En pnpm: minimumReleaseAge: 10080 en pnpm-workspace.yaml
+# Un parche urgente no puede esperar: npm install paquete@version --min-release-age=0
+min-release-age=7

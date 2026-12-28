@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CIPHER: La base de datos de seguridad definitiva para tu web. Headers, repos, checklists y más.">
+    <title>CIPHER // Security Stack</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a2e;
+            --bg-card: #16162299;
+            --accent-green: #00ff41;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #bd00ff;
+            --accent-red: #ff0040;
+            --accent-orange: #ff6b00;
+            --text-primary: #e0e0e8;
+            --text-secondary: #8888a0;
+            --text-muted: #555570;
+            --border-color: #2a2a3e;
+            --glow-green: 0 0 20px rgba(0, 255, 65, 0.3);
+            --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.3);
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           MATRIX RAIN CANVAS
+           ============================================ */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        /* ============================================
+           SCAN LINE EFFECT
+           ============================================ */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 4px
+            );
+        }
+
+        /* ============================================
+           LAYOUT
+           ============================================ */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            text-decoration: none;
+            text-shadow: var(--glow-green);
+        }
+
+        .nav-logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-green);
+            background: rgba(0, 255, 65, 0.1);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--accent-green);
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+
+        .hero h1 {
+            font-family: var(--font-mono);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .green { color: var(--accent-green); text-shadow: var(--glow-green); }
+        .hero h1 .cyan { color: var(--accent-cyan); text-shadow: var(--glow-cyan); }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-terminal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            margin-bottom: 40px;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+
+        .terminal-line {
+            margin-bottom: 8px;
+        }
+
+        .terminal-line .prompt {
+            color: var(--accent-green);
+        }
+
+        .terminal-line .command {
+            color: var(--text-primary);
+        }
+
+        .terminal-line .output {
+            color: var(--text-muted);
+            padding-left: 16px;
+        }
+
+        .terminal-line .highlight {
+            color: var(--accent-cyan);
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--accent-green);
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: var(--bg-primary);
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--glow-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 255, 65, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           SECTION HEADERS
+           ============================================ */
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-number {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: var(--font-mono);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        /* ============================================
+           CARDS GRID
+           ============================================ */
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-2 { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--accent-green);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tag-green { color: var(--accent-green); border-color: var(--accent-green); }
+        .tag-cyan { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+        .tag-purple { color: var(--accent-purple); border-color: var(--accent-purple); }
+        .tag-red { color: var(--accent-red); border-color: var(--accent-red); }
+        .tag-orange { color: var(--accent-orange); border-color: var(--accent-orange); }
+
+        /* ============================================
+           CODE BLOCKS
+           ============================================ */
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .code-filename {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+        }
+
+        .code-copy {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 4px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .code-copy:hover {
+            color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .code-content {
+            padding: 16px;
+            overflow-x: auto;
+        }
+
+        .code-content pre {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .code-content .comment { color: var(--text-muted); }
+        .code-content .keyword { color: var(--accent-purple); }
+        .code-content .string { color: var(--accent-green); }
+        .code-content .property { color: var(--accent-cyan); }
+        .code-content .value { color: var(--accent-orange); }
+
+        /* ============================================
+           REPO CARDS
+           ============================================ */
+        .repo-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .repo-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .repo-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .repo-icon {
+            font-size: 1.5rem;
+        }
+
+        .repo-name {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .repo-name a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .repo-name a:hover {
+            text-decoration: underline;
+        }
+
+        .repo-stars {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--accent-orange);
+            margin-left: auto;
+        }
+
+        .repo-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .repo-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           CHECKLIST
+           ============================================ */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: rgba(0, 255, 65, 0.03);
+            padding-left: 8px;
+        }
+
+        .checklist-item.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-box {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checklist-item.checked .check-box {
+            color: var(--accent-green);
+        }
+
+        .check-text {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .check-text code {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            background: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--accent-cyan);
+        }
+
+        /* ============================================
+           TABS
+           ============================================ */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: rgba(0, 255, 65, 0.1);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           OWASP TABLE
+           ============================================ */
+        .owasp-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .owasp-table th {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-green);
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 2px solid var(--accent-green);
+            background: var(--bg-tertiary);
+        }
+
+        .owasp-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            vertical-align: top;
+        }
+
+        .owasp-table tr:hover td {
+            background: rgba(0, 255, 65, 0.03);
+        }
+
+        .owasp-table .rank {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--accent-red);
+        }
+
+        .owasp-table .fix {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            padding: 48px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            margin-bottom: 16px;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .footer-links a {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+        }
+
+        /* ============================================
+           SCROLL TO TOP
+           ============================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-green);
+            border-radius: 8px;
+            color: var(--accent-green);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: var(--glow-green);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 15, 0.98);
+                flex-direction: column;
+                padding: 16px 24px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 48px 0;
+            }
+
+            .owasp-table {
+                font-size: 0.75rem;
+            }
+
+            .owasp-table th,
+            .owasp-table td {
+                padding: 8px;
+            }
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">CIPHER<span> // security</span></a>
+            <button class="nav-toggle" onclick="toggleNav()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#headers">Headers</a></li>
+                <li><a href="#owasp">OWASP</a></li>
+                <li><a href="#repos">Repos</a></li>
+                <li><a href="#checklist">Checklist</a></li>
+                <li><a href="#templates">Templates</a></li>
+                <li><a href="#tools">Tools</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content fade-in-up">
+            <div class="hero-tag">// la base de seguridad definitiva</div>
+            <h1>
+                <span class="green">$</span> build<br>
+                <span class="cyan">secure</span> webs
+            </h1>
+            <p class="hero-desc">
+                Todo lo que necesitas para que tu web sea segura desde el día uno. 
+                Headers, repos, checklists, templates — copiables y listos para usar.
+            </p>
+            
+            <div class="hero-terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                </div>
+                <div class="terminal-line">
+                    <span class="prompt">┌──(cipher㉿security)-[~]</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="prompt">└─$ </span><span class="command">cipher init --stack=full --level=paranoid</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="output">[<span class="highlight">✓</span>] Headers configurados</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="output">[<span class="highlight">✓</span>] CSP policy aplicada</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="output">[<span class="highlight">✓</span>] Rate limiting activo</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="output">[<span class="highlight">✓</span>] OWASP Top 10 cubierto</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="output">[<span class="highlight">✓</span>] SSL/TLS hardened</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="prompt">└─$ </span><span class="command">echo "Listo para desplegar"</span><span class="cursor-blink"></span>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#headers" class="btn btn-primary">Explorar Stack →</a>
+                <a href="#checklist" class="btn btn-outline">Ver Checklist</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: HEADERS ==================== -->
+    <section id="headers">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <div class="section-number">[01] — Security Headers</div>
+                <h2 class="section-title">Headers de Seguridad</h2>
+                <p class="section-desc">
+                    Configura estos headers en tu servidor. Son la primera línea de defensa.
+                    Cada uno bloquea un tipo de ataque diferente.
+                </p>
+            </div>
+
+            <div class="grid grid-2 fade-in-up">
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-title">Content-Security-Policy</div>
+                    <div class="card-desc">
+                        Controla qué recursos puede cargar tu página. Bloquea XSS y code injection.
+                        Es el header más importante y el más subestimado.
+                    </div>
+                    <span class="card-tag tag-red">Crítico</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🔒</div>
+                    <div class="card-title">Strict-Transport-Security</div>
+                    <div class="card-desc">
+                        Fuerza HTTPS. Evita downgrade attacks. Una vez activado, el navegador 
+                        nunca hace petición HTTP plano.
+                    </div>
+                    <span class="card-tag tag-red">Crítico</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🚫</div>
+                    <div class="card-title">X-Content-Type-Options</div>
+                    <div class="card-desc">
+                        Previene MIME sniffing. El navegador respeta el tipo de contenido declarado.
+                        Evita que un .txt se interprete como .js
+                    </div>
+                    <span class="card-tag tag-orange">Alto</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🪟</div>
+                    <div class="card-title">X-Frame-Options</div>
+                    <div class="card-desc">
+                        Controla si tu sitio puede ser embebido en iframes. 
+                        Previene clickjacking.
+                    </div>
+                    <span class="card-tag tag-orange">Alto</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📍</div>
+                    <div class="card-title">Referrer-Policy</div>
+                    <div class="card-desc">
+                        Controla qué información se envía cuando el usuario navega fuera de tu sitio.
+                        Privacidad + seguridad.
+                    </div>
+                    <span class="card-tag tag-cyan">Medio</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-title">Permissions-Policy</div>
+                    <div class="card-desc">
+                        Controla qué APIs del navegador puede usar tu página: cámara, 
+                        micrófono, geolocalización, pagos...
+                    </div>
+                    <span class="card-tag tag-cyan">Medio</span>
+                </div>
+            </div>
+
+            <!-- Nginx Config -->
+            <div class="code-block fade-in-up" style="margin-top: 32px;">
+                <div class="code-header">
+                    <span class="code-filename">nginx.conf — Bloque server</span>
+                    <button class="code-copy" onclick="copyCode(this)">copy</button>
+                </div>
+                <div class="code-content">
+<pre><span class="comment"># ============================================</span>
+<span class="comment"># SECURITY HEADERS — Copiar y pegar en nginx</span>
+<span class="comment"># ============================================</span>
+
+<span class="property">add_header</span> <span class="string">X-Content-Type-Options</span> <span class="string">"nosniff"</span> <span class="keyword">always</span>;
+<span class="property">add_header</span> <span class="string">X-Frame-Options</span> <span class="string">"SAMEORIGIN"</span> <span class="keyword">always</span>;
+<span class="property">add_header</span> <span class="string">X-XSS-Protection</span> <span class="string">"1; mode=block"</span> <span class="keyword">always</span>;
+<span class="property">add_header</span> <span class="string">Referrer-Policy</span> <span class="string">"strict-origin-when-cross-origin"</span> <span class="keyword">always</span>;
+<span class="property">add_header</span> <span class="string">Permissions-Policy</span> <span class="string">"camera=(), microphone=(self), geolocation=()"</span> <span class="keyword">always</span>;
+
+<span class="comment"># HSTS — Descomentar cuando SSL esté confirmado</span>
+<span class="property">add_header</span> <span class="string">Strict-Transport-Security</span> <span class="string">"max-age=63072000; includeSubDomains"</span> <span class="keyword">always</span>;</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         EL CODIGO PEGADO SE CORTABA EN "max-age=63072".
+         Desde ahi hasta el final es un cierre minimo para que la web
+         funcione. Faltan: #owasp, #repos, #checklist, #templates,
+         #tools y el footer.
+         ============================================================ -->
+
+    <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">↑</button>
+
+    <script>
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        async function copyCode(btn) {
+            const code = btn.closest('.code-block').querySelector('pre').innerText;
+            try {
+                await navigator.clipboard.writeText(code);
+                btn.textContent = 'copied!';
+            } catch (err) {
+                btn.textContent = 'error';
+            }
+            setTimeout(() => { btn.textContent = 'copy'; }, 2000);
+        }
+
+        // Cerrar el menu movil al elegir una seccion
+        document.querySelectorAll('#navLinks a').forEach(a =>
+            a.addEventListener('click', () =>
+                document.getElementById('navLinks').classList.remove('open')));
+
+        // Aparicion al hacer scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.05 });
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // Boton volver arriba
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () =>
+            scrollBtn.classList.toggle('visible', window.scrollY > 400), { passive: true });
+        scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0 }));
+
+        // Lluvia Matrix
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        const glyphs = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}[]$#';
+        const size = 14;
+        let drops = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const cols = Math.ceil(canvas.width / size);
+            drops = Array.from({ length: cols }, () => Math.random() * canvas.height / size);
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff41';
+            ctx.font = size + 'px monospace';
+            drops.forEach((y, i) => {
+                ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y * size);
+                drops[i] = (y * size > canvas.height && Math.random() > 0.975) ? 0 : y + 1;
+            });
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(drawMatrix, 50);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{"rapidas":[
+{"id":"clave-en-github","titulo":"Subí una clave a GitHub","pasos":["Anula la clave ahora mismo en el servicio que la emitió y crea otra.","Mira el registro de uso de ese servicio desde la hora de la subida.","Después, y solo después, limpia el historial. Borrar el commit no basta: hay robots que copian claves en segundos."]},
+{"id":"cuenta-robada","titulo":"Entraron en mi cuenta de administrador","pasos":["Cambia la contraseña desde otro equipo y cierra todas las sesiones.","Revisa correos de recuperación, segundo factor, claves de API y usuarios nuevos.","Sigue los pasos completos: puede que hayan tocado algo más."]},
+{"id":"web-alterada","titulo":"Mi web muestra algo que no puse","pasos":["Ponla en mantenimiento y guarda una copia de los archivos y registros tal como están.","Compara con tu repositorio para ver qué cambió y cuándo.","Publica de nuevo desde una versión limpia, tras cambiar las claves y cerrar la entrada."]}],
+"pasos":[
+{"titulo":"Anota la hora y guarda pruebas","detalle":"Copia registros, capturas y archivos raros antes de tocar nada. Los necesitarás para entender qué pasó y para denunciar."},
+{"titulo":"Aísla lo afectado","detalle":"Corta el acceso desde Internet o activa el modo mantenimiento. Si puedes, no apagues ni borres la máquina: perderías rastros."},
+{"titulo":"Cambia las claves, por orden","detalle":"Correo y dominio, hosting y nube, repositorio, base de datos y servicios externos. Cierra después las sesiones de todos los usuarios."},
+{"titulo":"Busca por dónde entraron","detalle":"Revisa los últimos despliegues, administradores nuevos, tareas programadas, dependencias recientes y accesos desde lugares extraños."},
+{"titulo":"Reconstruye desde algo limpio","detalle":"No parchees un servidor comprometido. Crea uno nuevo, cierra la entrada y restaura una copia anterior al ataque."},
+{"titulo":"Avisa a quien corresponda","detalle":"Si hay datos personales, puede ser obligatorio y con plazo. En la UE son 72 horas desde que lo sabes, salvo que sea improbable un riesgo para las personas; si el riesgo es alto, avisa también a los afectados. Consulta la ley de tu país."},
+{"titulo":"Vigila más de lo normal","detalle":"Durante al menos un mes. Es habitual que intenten volver por la misma puerta o por una que dejaron abierta."},
+{"titulo":"Escribe qué pasó y qué cambia","detalle":"Una página sin buscar culpables: cronología, causa, impacto y tres mejoras con fecha y responsable."}],
+"contactos":[
+{"nombre":"INCIBE-CERT (España)","detalle":"Ayuda a ciudadanía y empresas. Teléfono 017.","url":"https://www.incibe.es/incibe-cert/incidentes/respuesta-incidentes"},
+{"nombre":"ANCI (Chile)","detalle":"Agencia Nacional de Ciberseguridad.","url":"https://anci.gob.cl/"},
+{"nombre":"CSIRT Americas","detalle":"Red de equipos de respuesta del continente americano.","url":"https://csirtamericas.org/"},
+{"nombre":"Directorio de FIRST","detalle":"Busca el equipo de respuesta de tu país.","url":"https://www.first.org/members/teams/"}]}
