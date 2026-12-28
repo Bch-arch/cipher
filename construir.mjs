@@ -223,7 +223,9 @@ const pon = (f, t) => { const d = join('dist', f); mkdirSync(dirname(d), { recur
 for (const [r, h] of Object.entries(P)) pon(join(r, 'index.html'), h);
 pon('404.html', pagina('', 'Página no encontrada', 'Esta dirección no existe.', cabeza('Aquí no hay nada', 'La dirección no existe o cambió.', '<a class="boton" href="/">Ir al inicio</a>')).replaceAll('href="./', 'href="/').replace('data-raiz=""', 'data-raiz="/"').replace(/(href|src)="(?!https?:|\/|#)/g, '$1="/'));
 // Las direcciones de la versión anterior siguen funcionando.
-pon('_redirects', `${sitio.traslados.flatMap(([de, a]) => [`/${de} /${a}/ 301`, `/${de}/* /${a}/${a.includes('/') ? ':splat' : ''} 301`]).join('\n')}\n`);
+// Cloudflare da prioridad a la regla general (/x/*) sobre la concreta (/x/y): si una ruta tiene hijas, no lleva asterisco.
+const conHijas = (de) => sitio.traslados.some(([x]) => x.startsWith(`${de}/`));
+pon('_redirects', `${sitio.traslados.flatMap(([de, a]) => [`/${de} /${a}/ 301`, conHijas(de) ? `/${de}/ /${a}/ 301` : `/${de}/* /${a}/${a.includes('/') ? ':splat' : ''} 301`]).join('\n')}\n`);
 cpSync('src/estilos.css', 'dist/estilos.css'); cpSync('src/icono.svg', 'dist/icono.svg');
 cpSync('src/js', 'dist/js', { recursive: true }); cpSync('src/formas', 'dist/formas', { recursive: true }); cpSync('src/img', 'dist/img', { recursive: true });
 for (const p of plantillas) cpSync(`plantillas/${p.archivo}`, `dist/proteger/plantillas/${p.archivo}`);

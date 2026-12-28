@@ -26,3 +26,7 @@ test('ids únicos y ningún script ni estilo en línea (lo exige nuestra CSP)', 
     assert.doesNotMatch(t.replace(/<pre[\s\S]*?<\/pre>/g, ''), /<style|\sstyle="|\son\w+="|<script(?![^>]*src=)|undefined|\[object/, p);
   }
 });
+test('ninguna redirección general tapa a otra concreta', () => {
+  const reglas = readFileSync('dist/_redirects', 'utf8').trim().split('\n').map((l) => l.split(' '));
+  for (const [de] of reglas.filter(([d]) => d.endsWith('*'))) for (const [otra] of reglas) if (otra !== de) assert.ok(!otra.startsWith(de.slice(0, -1)), `${de} tapa a ${otra}`);
+});
