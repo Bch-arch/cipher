@@ -7,6 +7,7 @@ const reglas = async () => (await readFile('dist/_headers', 'utf8')).split(/\n\n
 createServer(async (req, res) => {
   let ruta;
   try { ruta = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.statusCode = 400; return res.end(); }
+  for (const l of (await readFile('dist/_redirects', 'utf8')).trim().split('\n')) { const [de, a] = l.split(' '), base = de.replace(/\*$/, ''); if (de.endsWith('*') ? ruta.startsWith(base) : ruta === de) { res.writeHead(301, { Location: a.replace(':splat', ruta.slice(base.length)) }); return res.end(); } }
   for (const [r, l] of await reglas()) if (r.endsWith('*') ? ruta.startsWith(r.slice(0, -1)) : r === ruta) for (const [k, v] of l) if (k !== 'Strict-Transport-Security') res.setHeader(k, v);
   const archivo = join('dist', normalize(ruta).replace(/^(\.\.[/\\])+/, ''), ruta.endsWith('/') ? 'index.html' : '');
   try { const c = await readFile(archivo); res.setHeader('Content-Type', `${tipos[extname(archivo)] ?? 'text/plain'}; charset=utf-8`); res.end(c); }

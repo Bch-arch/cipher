@@ -1,0 +1,13 @@
+{
+  // Publicación en Cloudflare Workers. "name" debe coincidir con el nombre del proyecto en el panel.
+  "name": "cipher",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Sin direcciones públicas para versiones antiguas o de prueba: solo existe la web publicada
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    // Una dirección que no existe muestra dist/404.html
+    "not_found_handling": "404-page"
+  }
+}

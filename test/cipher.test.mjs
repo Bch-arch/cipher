@@ -1,21 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CAMPOS, candado, escena } from '../src/js/formas.js';
+import { CAMPOS, candado, leeHumana, manoRobot } from '../src/js/formas.js';
+import { icono } from '../src/iconos.mjs';
 import { generar, lista, politica, PLATAFORMAS } from '../src/cabeceras.js';
 const { cabeceras, servicios } = JSON.parse(readFileSync('data/cabeceras.json', 'utf8'));
 
-test('las dos manos se calculan y sus índices quedan enfrentados', () => {
-  const { datos, n } = escena(8, 0.42);
-  assert.equal(datos.length, n * CAMPOS); assert.ok(datos.every(Number.isFinite));
-  let izq = -99, der = 99;
-  for (let i = 0; i < n; i++) { const x = datos[i * CAMPOS + 3]; if (datos[i * CAMPOS + 19] < 0) izq = Math.max(izq, x); else der = Math.min(der, x); }
-  assert.ok(izq < der && der - izq < 1.2, `separación de ${der - izq}`);
+const bin = (f) => { const b = readFileSync(`src/formas/${f}.bin`); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+const sana = ({ datos, indices }, nombre) => {
+  const n = datos.length / CAMPOS; assert.ok(Number.isInteger(n) && n > 1000 && n < 65536, `${nombre}: ${n} vértices`); assert.ok(datos.every(Number.isFinite), `${nombre}: hay números rotos`);
+  assert.equal(indices.length % 3, 0); assert.ok(indices.every((i) => i < n), `${nombre}: un triángulo apunta fuera`); return n;
+};
+test('la mano humana, la mano robot y el candado son mallas completas', () => {
+  sana(leeHumana(bin('humana')), 'mano humana'); sana(manoRobot(), 'mano robot'); sana(candado(), 'candado');
 });
-test('el candado entero sale de los puntos de las manos', () => {
-  const { datos, n, fino } = escena(12); let cuerpo = 0, arco = 0;
-  for (let i = 0; i < n; i++) { const p = datos[i * CAMPOS + 22]; if (p === 0) cuerpo++; else if (p === 1) arco++; }
-  assert.equal(cuerpo + arco, candado(fino).length); assert.ok(cuerpo > arco && arco > 0);
+test('la luz calculada corresponde a las formas de ahora', () => {
+  // Si falla, cambiaste una forma sin ejecutar "npm run esculpe"
+  const luz = bin('luz'), vertices = [manoRobot(), candado()].reduce((s, m) => s + m.datos.length / CAMPOS, 0);
+  assert.equal(luz.byteLength, 8 + vertices * 4);
 });
 test('la política suma servicios sin perder lo básico', () => {
   const p = politica(servicios);
@@ -32,4 +34,14 @@ test('cada plataforma recibe todas las cabeceras', () => {
     if (id === 'vercel') JSON.parse(texto);
     if (id === 'next' || id === 'express') new Function(texto.replace('export default', 'return'));
   }
+});
+test('cada control está en un solo encargo y el recuento cuadra', () => {
+  const lee = (f) => JSON.parse(readFileSync(`data/${f}.json`, 'utf8')); const { temas } = lee('encargos'), prueba = lee('evidencia');
+  const usados = temas.flatMap((t) => t.controles), todos = lee('controles').map((c) => c.id);
+  assert.deepEqual([...usados].sort(), [...todos].sort());
+  for (const t of temas) assert.ok(prueba.temas[t.id] > 0 && prueba.temas[t.id] <= prueba.repos.length, t.id);
+});
+test('los iconos que usan los datos existen', () => {
+  const nombres = ['agentes', 'encargos', 'emergencia'].flatMap((f) => [...readFileSync(`data/${f}.json`, 'utf8').matchAll(/"icono": "(\w+)"/g)].map((m) => m[1]));
+  assert.ok(nombres.length > 5); for (const n of nombres) assert.match(icono(n), /^<svg/); assert.throws(() => icono('no-existe'));
 });

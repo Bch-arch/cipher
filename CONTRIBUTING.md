@@ -6,7 +6,8 @@
 
 | Quiero añadir | Archivo | Qué lleva |
 | --- | --- | --- |
-| Un fallo de vibecoders | `data/vibecoders.json` | Qué pasa, cómo comprobarlo sin programar y qué pedirle a la IA |
+| Un tema o un punto de un encargo | `data/encargos.json` | Qué pasa, qué pedirle a la IA, cómo comprobarlo sin programar y qué controles cubre |
+| Un repositorio al recuento | `herramientas-dev/evidencia.mjs` | Al menos 100 estrellas y de seguridad para apps o webs; luego `npm run evidencia` |
 | Un agente | `data/agentes.json` | Qué hace, alcance, requisitos, coste y comando de su documentación; luego `npm run repos` |
 | Un control | `data/controles.json` | Acción concreta, cómo comprobarla y fuente oficial |
 | Un repositorio | `data/repos.json` | Uno por tarea: si ya hay otro para lo mismo, explica por qué el tuyo es mejor. `id`, `cat` y `para`; luego `npm run repos` |

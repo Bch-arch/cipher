@@ -4,23 +4,25 @@
    "id": "raroque/vibe-security-skill",
    "nombre": "Vibe Security",
    "grupo": "facil",
-   "lema": "El primero que deberías usar",
-   "hace": "Se instala dentro de tu asistente y busca los fallos típicos de las apps hechas con IA: claves, Supabase, pagos y sesiones.",
+   "lema": "Empieza por este",
+   "hace": "Busca los fallos típicos de las apps hechas con IA.",
    "toca": "Solo lee tu código",
    "necesitas": "Claude Code, Codex u otro asistente compatible, y Node.js",
    "coste": "Lo que gaste tu asistente",
    "despues": "Después dile a tu asistente: audita la seguridad de este proyecto",
    "comandos": [
     "npx skills add https://github.com/raroque/vibe-security-skill --skill vibe-security"
-   ]
+   ],
+   "icono": "ojo",
+   "tipo": "Solo lee"
   },
   {
    "id": "cloudflare/security-audit-skill",
    "nombre": "Security Audit",
    "de": "Cloudflare",
    "grupo": "facil",
-   "lema": "Una auditoría completa de tu código",
-   "hace": "Recorre todo el código por fases y un segundo agente comprueba cada hallazgo antes de contártelo.",
+   "lema": "Auditoría completa",
+   "hace": "Recorre todo tu código y un segundo agente comprueba cada hallazgo.",
    "toca": "Solo lee tu código",
    "necesitas": "Claude Code, Codex, OpenCode o Copilot, y Node.js 18",
    "tarda": "De 20 minutos a 2,5 horas",
@@ -28,14 +30,16 @@
    "despues": "Pide a tu asistente que lea el README y la instale. Después ábrelo en otra carpeta y dile: audita la seguridad de RUTA-DE-TU-PROYECTO con esfuerzo medio",
    "comandos": [
     "git clone https://github.com/cloudflare/security-audit-skill.git"
-   ]
+   ],
+   "icono": "lupa",
+   "tipo": "Solo lee"
   },
   {
    "id": "usestrix/strix",
    "nombre": "Strix",
    "grupo": "ataca",
-   "lema": "Se comporta como un atacante",
-   "hace": "Busca fallos en tu app y los demuestra con una prueba que funciona. También propone el arreglo.",
+   "lema": "Un atacante a tus órdenes",
+   "hace": "Ataca tu app, demuestra cada fallo y propone el arreglo.",
    "toca": "Ejecuta y ataca tu código en Docker, y puede modificar tus archivos",
    "necesitas": "Docker, Python 3.12, pipx y una clave de IA",
    "coste": "El máximo que le pongas, en dólares",
@@ -44,14 +48,16 @@
     "pipx install strix-agent",
     "strix --target ./mi-app --max-budget 10"
    ],
-   "aviso": "Cambia los archivos de la carpeta que le des: haz antes una copia o un commit. Con Claude Opus, Anthropic pide verificar tu cuenta."
+   "aviso": "Cambia los archivos de la carpeta que le des: haz antes una copia o un commit. Con Claude Opus, Anthropic pide verificar tu cuenta.",
+   "icono": "diana",
+   "tipo": "Ataca"
   },
   {
    "id": "KeygraphHQ/shannon",
    "nombre": "Shannon",
    "grupo": "ataca",
-   "lema": "Lee el código y luego ataca",
-   "hace": "Estudia tu código, elige por dónde entrar y solo informa de lo que consigue explotar.",
+   "lema": "Lee y luego ataca",
+   "hace": "Estudia tu código, elige por dónde entrar y solo cuenta lo que logra explotar.",
    "toca": "Ataca la app en marcha",
    "necesitas": "Docker, Node.js 22 y una clave de IA o tu suscripción de Claude o ChatGPT. En Windows, WSL2",
    "tarda": "De 1 a 1,5 horas",
@@ -61,54 +67,16 @@
     "npx @keygraph/shannon@latest start -u https://pruebas.tu-app.com -r ./mi-app"
    ],
    "aviso": "Anthropic y OpenAI pueden cortar estas pruebas si no verificas antes tu cuenta. Su guía explica cómo.",
-   "despues": "Si tu app está en tu equipo, usa http://host.docker.internal:PUERTO en lugar de localhost."
-  },
-  {
-   "id": "vercel-labs/deepsec",
-   "nombre": "deepsec",
-   "de": "Vercel",
-   "grupo": "equipo",
-   "lema": "Para proyectos grandes, con tope de gasto",
-   "hace": "Repasa repositorios enteros en busca de fallos que llevan tiempo escondidos. Si se corta, sigue donde estaba.",
-   "toca": "Lee tu código, pero puede ejecutar comandos en tu equipo",
-   "necesitas": "Node.js 22 y una cuenta de Vercel, una clave de IA o tu sesión de Claude o Codex",
-   "tarda": "El máximo que le pongas",
-   "coste": "El máximo que le pongas",
-   "comandos": [
-    "npx deepsec init --max-cost-usd 20 --max-duration 1h"
-   ],
-   "despues": "Al llegar al tope se para. Repite el comando para seguir. Calcula de 25 a 60 dólares por cada 100 archivos."
-  },
-  {
-   "id": "anthropics/claude-code-security-review",
-   "nombre": "Claude Code Security Review",
-   "de": "Anthropic",
-   "grupo": "equipo",
-   "lema": "Un revisor en cada cambio",
-   "hace": "Mira cada pull request en GitHub y deja comentarios donde ve riesgo.",
-   "toca": "Solo lee tu código",
-   "necesitas": "GitHub Actions y una clave de Claude",
-   "tarda": "Hasta 20 minutos por cambio",
-   "coste": "Lo que gaste tu clave",
-   "aviso": "No resiste órdenes escondidas en el código: úsalo solo con cambios de gente de confianza."
-  },
-  {
-   "id": "vxcontrol/pentagi",
-   "nombre": "PentAGI",
-   "grupo": "equipo",
-   "lema": "Un equipo de pruebas en tu servidor",
-   "hace": "Varios agentes con más de 20 herramientas profesionales, panel web e historial. Funciona también con modelos locales.",
-   "toca": "Ataca la app en marcha",
-   "necesitas": "Un servidor con Docker y experiencia en pruebas de seguridad",
-   "coste": "Tu servidor y tu clave de IA",
-   "aviso": "Cambia la contraseña inicial antes de usarlo."
+   "despues": "Si tu app está en tu equipo, usa http://host.docker.internal:PUERTO en lugar de localhost.",
+   "icono": "terminal",
+   "tipo": "Ataca"
   },
   {
    "id": "promptfoo/promptfoo",
    "nombre": "promptfoo",
    "grupo": "ia",
-   "lema": "Si tu app tiene un chat con IA",
-   "hace": "Lanza trampas contra tu asistente para ver si revela datos o se salta sus reglas.",
+   "lema": "Si tu app tiene chat",
+   "hace": "Le pone trampas a tu chat para ver si revela datos.",
    "toca": "Habla con tu asistente",
    "necesitas": "Node.js 24 y una clave de IA",
    "coste": "Lo que gaste tu clave de IA",
@@ -117,7 +85,9 @@
     "npx promptfoo@latest redteam run"
    ],
    "despues": "El primer comando prepara la prueba y el segundo la lanza.",
-   "aviso": "Por defecto genera los ataques en un servicio de Promptfoo: no pongas datos privados en la descripción."
+   "aviso": "Por defecto genera los ataques en un servicio de Promptfoo: no pongas datos privados en la descripción.",
+   "icono": "ia",
+   "tipo": "Ataca tu chat"
   },
   {
    "id": "snyk/agent-scan",
@@ -125,15 +95,63 @@
    "de": "Snyk",
    "grupo": "ia",
    "lema": "Antes de instalar skills o MCP",
-   "hace": "Revisa lo que has añadido a tu asistente en busca de órdenes escondidas y código malicioso.",
-   "toca": "Revisa tu equipo",
+   "hace": "Busca órdenes escondidas en lo que le instalaste a tu asistente.",
+   "toca": "Revisa tu PC",
    "necesitas": "uv y una cuenta de Snyk",
    "coste": "Gratis con límite diario",
    "aviso": "Para mirar un servidor MCP lo pone en marcha: lee antes lo que va a ejecutar. Envía a Snyk el contenido de tus skills y la configuración de tus MCP, con las claves tapadas.",
    "comandos": [
     "uvx snyk-agent-scan@latest"
    ],
-   "despues": "Antes de lanzarlo, crea un token en app.snyk.io/account y guárdalo en SNYK_TOKEN."
+   "despues": "Antes de lanzarlo, crea un token en app.snyk.io/account y guárdalo en SNYK_TOKEN.",
+   "icono": "escaner",
+   "tipo": "Revisa tu equipo"
+  },
+  {
+   "id": "vercel-labs/deepsec",
+   "nombre": "deepsec",
+   "de": "Vercel",
+   "grupo": "equipo",
+   "lema": "Para proyectos grandes",
+   "hace": "Repasa repositorios enteros. Si se corta, sigue donde estaba.",
+   "toca": "Lee tu código, pero puede ejecutar comandos en tu equipo",
+   "necesitas": "Node.js 22 y una cuenta de Vercel, una clave de IA o tu sesión de Claude o Codex",
+   "tarda": "El máximo que le pongas",
+   "coste": "El máximo que le pongas",
+   "comandos": [
+    "npx deepsec init --max-cost-usd 20 --max-duration 1h"
+   ],
+   "despues": "Al llegar al tope se para. Repite el comando para seguir. Calcula de 25 a 60 dólares por cada 100 archivos.",
+   "icono": "capas",
+   "tipo": "Lee y ejecuta"
+  },
+  {
+   "id": "anthropics/claude-code-security-review",
+   "nombre": "Claude Code Security Review",
+   "de": "Anthropic",
+   "grupo": "equipo",
+   "lema": "Un revisor en cada cambio",
+   "hace": "Comenta en GitHub cada cambio que ve arriesgado.",
+   "toca": "Solo lee tu código",
+   "necesitas": "GitHub Actions y una clave de Claude",
+   "tarda": "Hasta 20 minutos por cambio",
+   "coste": "Lo que gaste tu clave",
+   "aviso": "No resiste órdenes escondidas en el código: úsalo solo con cambios de gente de confianza.",
+   "icono": "rama",
+   "tipo": "Solo lee"
+  },
+  {
+   "id": "vxcontrol/pentagi",
+   "nombre": "PentAGI",
+   "grupo": "equipo",
+   "lema": "Un equipo en tu servidor",
+   "hace": "Varios agentes con más de 20 herramientas y panel web.",
+   "toca": "Ataca la app en marcha",
+   "necesitas": "Un servidor con Docker y experiencia en pruebas de seguridad",
+   "coste": "Tu servidor y tu clave de IA",
+   "aviso": "Cambia la contraseña inicial antes de usarlo.",
+   "icono": "equipo",
+   "tipo": "Ataca"
   }
  ],
  "grupos": [
@@ -160,16 +178,16 @@
  ],
  "reglas": [
   {
-   "titulo": "Solo en lo tuyo",
-   "texto": "Atacar una web ajena sin permiso escrito es delito en muchos países."
+   "titulo": "Solo en apps tuyas",
+   "texto": "Atacar una web ajena sin permiso es delito en muchos países."
   },
   {
-   "titulo": "Nunca en producción",
-   "texto": "Usa una copia con datos falsos. Un ataque de prueba también rompe cosas."
+   "titulo": "Nunca en la publicada",
+   "texto": "Usa una copia con datos falsos: un ataque de prueba también rompe cosas."
   },
   {
    "titulo": "Con tope de gasto",
-   "texto": "Pon en tu proveedor de IA un límite que corte el servicio, no solo uno que avise."
+   "texto": "Pon un límite que corte el servicio, no solo uno que avise."
   }
  ],
  "descartados": [
@@ -187,7 +205,7 @@
   }
  ],
  "practica": {
-  "texto": "Practica antes con Juice Shop, una tienda insegura a propósito. Así ves cómo trabaja el agente sin arriesgar nada tuyo.",
+  "texto": "Juice Shop es una tienda insegura a propósito. Lánzala en tu equipo y mira cómo trabaja el agente.",
   "comando": "docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop",
   "url": "https://github.com/juice-shop/juice-shop"
  }

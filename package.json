@@ -1,6 +1,6 @@
 {
   "name": "cipher",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "Base de seguridad abierta para apps y webs",
@@ -12,6 +12,8 @@
     "dev": "node construir.mjs && node servir.mjs",
     "enlaces": "node herramientas-dev/enlaces.mjs",
     "repos": "node herramientas-dev/repos.mjs",
-    "prueba": "node --test"
+    "prueba": "node --test",
+    "evidencia": "node herramientas-dev/evidencia.mjs",
+    "esculpe": "node herramientas-dev/esculpe.mjs"
   }
 }

@@ -1,7 +1,7 @@
 [
 {"id":"reglas-ia","archivo":"AGENTS.md","destino":"AGENTS.md o CLAUDE.md","titulo":"Reglas de seguridad para tu IA","para":"Tu asistente las lee en cada tarea y deja de repetir los fallos típicos.","cuando":["siempre"]},
 {"id":"ci-seguridad","archivo":"seguridad.yml","destino":".github/workflows/seguridad.yml","titulo":"Revisión automática en GitHub","para":"Analiza el código, busca claves y revisa dependencias en cada cambio.","cuando":["siempre"]},
-{"id":"dependabot","archivo":"dependabot.yml","destino":".github/dependabot.yml","titulo":"Actualizaciones con margen","para":"Propone versiones nuevas cada semana y espera siete días desde su publicación.","cuando":["siempre"]},
+{"id":"dependabot","archivo":"dependabot.yml","destino":".github/dependabot.yml","titulo":"Espera antes de actualizar","para":"Propone versiones nuevas cada semana y espera siete días desde su publicación.","cuando":["siempre"]},
 {"id":"npmrc","archivo":"npmrc.txt","destino":".npmrc","titulo":"npm más desconfiado","para":"Bloquea scripts de instalación y paquetes recién publicados.","cuando":["siempre"]},
 {"id":"gitignore","archivo":"gitignore.txt","destino":".gitignore","titulo":"Que no se suba lo que no debe","para":"Deja fuera claves, copias y bases de datos locales.","cuando":["siempre"]},
 {"id":"pre-commit","archivo":"pre-commit-config.yaml","destino":".pre-commit-config.yaml","titulo":"Freno a las claves antes del commit","para":"Gitleaks revisa cada cambio en tu equipo, antes de que salga.","cuando":["siempre"]},

@@ -1,4 +1,7 @@
 import './suave.js';
+import './espacio.js';
+import './toque.js';
+import './letras.js';
 export const raiz = document.documentElement.dataset.raiz;
 export const $ = (s, en = document) => en.querySelector(s);
 export const $$ = (s, en = document) => [...en.querySelectorAll(s)];
@@ -6,14 +9,17 @@ export const llana = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').t
 
 let reloj;
 export function avisa(texto) {
-  const a = $('[data-aviso]');
-  a.textContent = texto; clearTimeout(reloj); reloj = setTimeout(() => { a.textContent = ''; }, 2600);
+  const a = $('[data-aviso]'), hoja = $('dialog[open]');
+  (hoja ?? document.body).append(a); // dentro de la hoja abierta, o quedaría tapado
+  a.textContent = ''; requestAnimationFrame(() => { a.textContent = texto; }); clearTimeout(reloj); reloj = setTimeout(() => { a.textContent = ''; }, 2600);
 }
-export async function copia(texto, hecho = 'Copiado') {
-  try { await navigator.clipboard.writeText(texto); avisa(hecho); }
-  catch { avisa('El navegador no deja copiar. Selecciona el texto y usa Ctrl C.'); }
+export async function copia(texto, hecho = 'Copiado. Pégalo en tu IA.', boton) {
+  try { await navigator.clipboard.writeText(texto); } catch { return avisa('El navegador no deja copiar. Selecciona el texto y usa Ctrl C.'); }
+  avisa(hecho); const t = boton && $('span', boton); if (!t) return;
+  boton.dataset.antes ??= t.textContent; boton.classList.add('hecho'); t.textContent = 'Copiado';
+  clearTimeout(boton.reloj); boton.reloj = setTimeout(() => { boton.classList.remove('hecho'); t.textContent = boton.dataset.antes; }, 2000);
 }
-export const pide = (n) => fetch(`${raiz}api/v1/${n}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+export const pide = (n) => fetch(`${raiz}api/v1/${n}.json?v=${document.documentElement.dataset.v}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
 /* Buscador: el índice se pide una sola vez, al empezar a escribir */
 let indice;
@@ -66,16 +72,7 @@ document.addEventListener('keydown', (ev) => {
 });
 
 document.addEventListener('click', (ev) => {
-  const b = ev.target.closest('[data-copia]');
-  if (b) copia($('pre', b.closest('.codigo')).textContent);
+  const b = ev.target.closest('[data-copia]'); if (!b) return;
+  const de = b.dataset.copia, texto = de ? document.getElementById(de).content.textContent : $('pre', b.closest('.codigo')).textContent;
+  copia(texto, de === 'reglas' ? 'Copiado. Guárdalo en tu proyecto.' : b.closest('.codigo:not(.encargo)') ? 'Copiado' : undefined, b);
 });
-
-/* Un enlace directo abre su pliegue, y abrir un pliegue actualiza el enlace */
-const abreAncla = () => { let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; } const d = document.getElementById(id); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
-addEventListener('hashchange', abreAncla); abreAncla();
-// Repetir el enlace en el que ya estás no lanza hashchange: se abre a mano.
-document.addEventListener('click', (ev) => { const a = ev.target.closest('a[href*="#"]'); if (a?.hash && a.href === location.href) setTimeout(abreAncla); });
-$$('details[id] > summary').forEach((s) => s.addEventListener('click', () => { if (!s.parentElement.open) history.replaceState(null, '', `#${s.parentElement.id}`); }));
-
-const todo = $('[data-todo]');
-if (todo) $('[data-copia-todo]').addEventListener('click', () => copia(todo.content.textContent, 'Copiado. Pégalo en tu IA.'));

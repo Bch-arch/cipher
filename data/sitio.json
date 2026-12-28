@@ -1,17 +1,15 @@
 {
  "nombre": "CIPHER",
  "lema": "Crea con IA. Publica sin miedo.",
- "descripcion": "Los fallos de seguridad que deja la IA en tu app, cómo comprobarlos y qué pedirle para arreglarlos. Gratis y en español.",
+ "descripcion": "Doce encargos listos para copiar y pegar en tu IA, contrastados con cientos de repositorios de seguridad. Protege tu app aunque no programes. Gratis y en español.",
+ "url": "https://cipher.bch-arch.workers.dev",
  "repositorio": "https://github.com/Bch-arch/cipher",
- "version": "2.0.0",
+ "avisoCaduca": "2027-12-01",
+ "version": "3.0.0",
  "menu": [
   [
-   "vibecoders",
-   "Vibecoders"
-  ],
-  [
-   "avanzados",
-   "Avanzados"
+   "proteger",
+   "Protege tu app"
   ],
   [
    "agentes",
@@ -24,20 +22,42 @@
  ],
  "submenu": [
   [
-   "avanzados",
-   "Controles"
+   "proteger",
+   "Tablero"
   ],
   [
-   "avanzados/plantillas",
+   "proteger/plantillas",
    "Plantillas"
   ],
   [
-   "avanzados/cabeceras",
+   "proteger/cabeceras",
    "Cabeceras"
   ],
   [
+   "proteger/owasp",
+   "OWASP"
+  ]
+ ],
+ "traslados": [
+  [
+   "vibecoders",
+   "proteger"
+  ],
+  [
+   "avanzados/plantillas",
+   "proteger/plantillas"
+  ],
+  [
+   "avanzados/cabeceras",
+   "proteger/cabeceras"
+  ],
+  [
    "avanzados/owasp",
-   "OWASP 2025"
+   "proteger/owasp"
+  ],
+  [
+   "avanzados",
+   "proteger"
   ]
  ]
 }
