@@ -99,7 +99,7 @@ export async function montaEscena(lienzo, { que = 'historia', intro = false, man
   const meta = { forma: historia ? 0 : 1, abre: 1, giro: 0, X: 0.5, Y: 0.5, alto: 0.6 }, es = { ...meta };
   const mide = () => { const r = lienzo.getBoundingClientRect(); ancho = r.width || 1; alto = r.height || 1; px = Math.min(devicePixelRatio || 1, 2); lienzo.width = Math.round(ancho * px); lienzo.height = Math.round(alto * px); gl.viewport(0, 0, lienzo.width, lienzo.height); };
   function pinta(ms) {
-    const T = TIEMPOS, t = intro ? ms - t0 + salta : 1e6, vertical = historia && alto > ancho * 1.05;
+    const T = TIEMPOS, t = intro ? ms - t0 + salta : 1e6, vertical = historia && alto > ancho * 1.4;
     const llega = tramo(t, 0, 1500, frena), pose = tramo(t, 850, T.toque), aleja = tramo(t, T.web - 100, T.fin);
     const base = !historia ? alto / (que === 'candado' ? 22.5 : 17) : vertical ? Math.max(alto * 0.74, ancho * 1.45) / 46 : Math.min(ancho / 47, alto / 22);
     const cm = base * (historia ? 1.32 - 0.32 * aleja : 1), cy = !historia ? 0.5 : vertical ? 0.5 - 0.14 * aleja : 0.5 - 0.15 * aleja;
